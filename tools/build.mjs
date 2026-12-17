@@ -24,12 +24,12 @@ await writeFile('vesper.js', js)
 if (process.argv.includes('--standalone')) {
   const template = await readFile('index.html', 'utf8')
   let style = await readFile('src/style.css', 'utf8')
-  for (const font of ['cinzel','barlow','barlow-medium']) {
+  for (const font of ['cinzel','barlow','barlow-medium','vesper-korean']) {
     const file=font+'.woff2'
     const data=(await readFile('vendor/'+file)).toString('base64')
     style=style.replaceAll('../vendor/'+file,'data:font/woff2;base64,'+data)
   }
-  const licenses=await Promise.all(['THREE','CINZEL','BARLOW'].map(file=>readFile('vendor/'+file+'-LICENSE.txt','utf8')))
+  const licenses=await Promise.all(['THREE','CINZEL','BARLOW','NOTOSANSKR'].map(file=>readFile('vendor/'+file+'-LICENSE.txt','utf8')))
   licenses.push(await readFile('vendor/surfaces/CREDITS.md','utf8'))
   const page = template
     .replace('</head>',()=> '<!--\n'+licenses.join('\n')+'\n-->\n</head>')
@@ -46,13 +46,13 @@ if(process.argv.includes('--site')){
     define:{...config.define,__VESPER_PUBLIC__:'true'},
     loader:{'.glsl':'text','.jpg':'file','.deflate':'file'},
     assetNames:'art/[name]-[hash]',outfile:folder+'/vesper.js'})
-  for(const file of ['vendor/cinzel.woff2','vendor/barlow.woff2','vendor/barlow-medium.woff2','src/style.css']){
+  for(const file of ['vendor/cinzel.woff2','vendor/barlow.woff2','vendor/barlow-medium.woff2','vendor/vesper-korean.woff2','src/style.css']){
     await copyFile(file,folder+'/'+file)
   }
   const text=await readFile('index.html','utf8')
-  const head='<meta name="description" content="Ride Vesper through the ruins of Sunfall Vale. Run, climb, fly and awaken three ancient spires in this free 3D browser game.">'
+  const head='<meta name="description" content="기계 야수 베스퍼를 타고 선폴 계곡을 탐험하세요. 달리고, 오르고, 날아서 고대의 첨탑 세 곳을 깨우는 3D 브라우저 게임입니다.">'
   await writeFile(folder+'/index.html',text.replace('</head>',head+'\n</head>'))
-  const notices=await Promise.all(['surfaces/CREDITS.md','THREE-LICENSE.txt','CINZEL-LICENSE.txt','BARLOW-LICENSE.txt'].map(f=>readFile('vendor/'+f,'utf8')))
+  const notices=await Promise.all(['surfaces/CREDITS.md','THREE-LICENSE.txt','CINZEL-LICENSE.txt','BARLOW-LICENSE.txt','NOTOSANSKR-LICENSE.txt'].map(f=>readFile('vendor/'+f,'utf8')))
   await writeFile(folder+'/credits.txt',notices.join('\n\n'))
   console.log('Prepared public game in '+folder)
 }

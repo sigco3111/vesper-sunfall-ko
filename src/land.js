@@ -5,9 +5,9 @@ import {Forge,paint,shade,tint} from './forge.js'
 export const MAP=1280, CENTER=-160, EDGE=MAP/2
 export const GATE={x:-28,z:-330,y:74,r:65}
 export const VENTS=[
-  {x:6.4,z:-108,y:37,r:11,name:'The Waystone',area:'PILGRIM’S RISE'},
-  {x:-119,z:-192,y:85,r:14,name:'The Cataract',area:'THE FALLING GARDENS'},
-  {x:104,z:-314,y:62,r:15,name:'The Observatory',area:'CROWN OF THE VALE'}
+  {x:6.4,z:-108,y:37,r:11,name:'The Waystone',koName:'길잡이 돌',area:'PILGRIM’S RISE'},
+  {x:-119,z:-192,y:85,r:14,name:'The Cataract',koName:'대폭포',area:'THE FALLING GARDENS'},
+  {x:104,z:-314,y:62,r:15,name:'The Observatory',koName:'천문대',area:'CROWN OF THE VALE'}
 ]
 export const FALLS=[
   [-54,-91,12,67],[-66,-90,5.4,68],[-45,-94,3.6,63],

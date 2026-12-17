@@ -7,43 +7,43 @@ import {Atlas} from './atlas.js'
 import {padLabels} from './controls.js'
 
 const optionsKey='vesper.sunfall.preferences.v1'
-const settings=['Performance','Balanced','High','Ultra']
-const skyNames=['Follow journey','Daylight','Moonlight']
-const formNames=['Running','Climbing','Flying','Combat']
+const settings=['성능','균형','높음','최고']
+const skyNames=['여정에 따름','낮','밤']
+const formNames=['질주','등반','비행','전투']
 const focalLengths=[24,35,50,85,18]
 const apertures=[0,4,1.8,1.2]
-const subjects=['Vesper','Rider','Crown','Shoulder','Tail']
+const subjects=['베스퍼','기수','머리','어깨','꼬리']
 const manual=[
-  ['Ride along the old road. Hold sprint and jump near the broken edge to cross the ravine.',
-    [['W S','Run / brake & reverse'],['A D','Steer'],['Shift','Sprint'],['Space','Jump'],['C','Drift while turning']]],
-  ['Approach a tower or steep cliff, then move forward to engage the claws. Keep climbing to pull over the rim.',
-    [['W S','Ascend / descend'],['A D','Traverse a wall'],['Shift','Climb faster'],['Space','Push off'],['3','Launch into flight']]],
-  ['Unfold the wings from the ground, midair, or a wall. Release the controls to hover. Change form to land.',
-    [['W S','Fly forward / brake'],['A D','Bank and turn'],['Space','Rise'],['C','Dive'],['Shift','Boost'],['Q E','Roll left / right']]],
-  ['The third strike sweeps around you. A last-second evade restores your pulse. Enter combat from high above for a shockwave landing.',
-    [['J','Strike or left click'],['F','Energy pulse or right click'],['Q','Evade a rush'],['Shift','Charge forward'],['E','Awaken a cleared spire']]]
+  ['오래된 길을 따라 달리세요. 전력 질주를 유지하다 끊어진 길 끝에서 점프해 협곡을 건너세요.',
+    [['W S','달리기 / 제동·후진'],['A D','방향 조절'],['Shift','전력 질주'],['Space','점프'],['C','방향을 틀며 드리프트']]],
+  ['탑이나 가파른 절벽 앞에서 전진하면 발톱으로 벽을 붙잡습니다. 계속 오르면 벽 끝을 넘어갑니다.',
+    [['W S','오르기 / 내려가기'],['A D','벽에서 가로 이동'],['Shift','빠르게 오르기'],['Space','벽을 차고 뛰기'],['3','날아오르기']]],
+  ['지상·공중·벽에서 날개를 펼 수 있습니다. 조작을 멈추면 제자리 비행을 하고, 형태를 바꾸면 착지합니다.',
+    [['W S','앞으로 비행 / 제동'],['A D','몸을 기울여 선회'],['Space','상승'],['C','급강하'],['Shift','가속'],['Q E','좌우로 회전']]],
+  ['세 번째 타격은 주위를 휩씁니다. 공격 직전에 회피하면 충격파가 충전됩니다. 높은 곳에서 전투 형태로 바꾸면 착지할 때 충격파가 퍼집니다.',
+    [['J','타격 (또는 마우스 왼쪽 버튼)'],['F','충격파 (또는 마우스 오른쪽 버튼)'],['Q','돌진 피하기'],['Shift','앞으로 돌진'],['E','수호자를 물리친 첨탑 깨우기']]]
 ]
 const touchManual=[
-  [['Stick','Steer and move'],['Sprint','Hold for speed'],['Jump','Leap a gap'],['Drift','Hold while turning']],
-  [['Stick up','Grip and ascend'],['Stick down','Descend'],['Stick across','Traverse a wall'],['Jump','Push off']],
-  [['Stick','Fly and turn'],['Rise','Gain altitude'],['Dive','Descend'],['Boost','Fly faster'],['Roll','Bank and evade']],
-  [['Strike','Hold to chain attacks'],['Pulse','Hit nearby wardens'],['Evade','Dodge a rush'],['Awaken','Tap near the freed prism']]
+  [['스틱','방향 조절 및 이동'],['전력 질주','누르고 있으면 가속'],['점프','틈 뛰어넘기'],['드리프트','방향을 틀 때 누르기']],
+  [['스틱 위로','벽을 붙잡고 오르기'],['스틱 아래로','내려가기'],['스틱 좌우로','벽에서 가로 이동'],['점프','벽을 차고 뛰기']],
+  [['스틱','비행과 선회'],['상승','고도 높이기'],['급강하','내려가기'],['가속','더 빠르게 비행'],['회전','몸을 기울여 회피']],
+  [['타격','길게 눌러 연속 공격'],['충격파','주변 수호자 공격'],['회피','돌진 피하기'],['깨우기','봉인이 풀린 프리즘 가까이서 탭']]
 ]
 function guideText(tab,touch,pad){
   const [description,controls]=manual[tab]
-  const bindings=pad?controls.map(([k,t])=>[padLabels[k],t.split(' or ')[0]]):touch?touchManual[tab]:controls
-  return '<h2>Rider guide</h2><div class="manual-tabs">'+formNames.map((name,i)=>'<button class="'+(tab===i?'selected':'')+'" data-guide="'+i+'">'+emblem(i)+'<span>'+(touch?'':key(pad?padLabels[i+1]:i+1)+' ')+name+'</span></button>').join('')+'</div>'+
+  const bindings=pad?controls.map(([k,t])=>[padLabels[k],t.split(' (또는 ')[0]]):touch?touchManual[tab]:controls
+  return '<h2>기수의 조작법</h2><div class="manual-tabs">'+formNames.map((name,i)=>'<button class="'+(tab===i?'selected':'')+'" data-guide="'+i+'">'+emblem(i)+'<span>'+(touch?'':key(pad?padLabels[i+1]:i+1)+' ')+name+'</span></button>').join('')+'</div>'+
   '<p>'+description+'</p><div class="bind-list">'+bindings.map(([k,t])=>'<div><span>'+t+'</span>'+key(k)+'</div>').join('')+'</div>'+
-  (pad?'<div class="keyline">Use the D-pad to change form. Aim with the right stick and press it to recenter.</div><div class="keyline">'+key('View')+' Map &nbsp; '+key('L3')+' Controls &nbsp; '+key('Menu')+' Pause</div>':
-  touch?'<div class="keyline">Tap a crest to transform. Drag the scene to orbit and pinch to zoom. Tap the objective to see the map.</div>':
-  '<div class="keyline">Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; '+key('V')+' Recenter</div>'+
-  '<div class="keyline">'+key('M')+' Map &nbsp; '+key('P')+' Photo &nbsp; '+key('H')+' HUD &nbsp; '+key('R')+' Return to start</div>')
+  (pad?'<div class="keyline">방향패드로 형태를 바꾸세요. 오른쪽 스틱으로 시점을 움직이고, 스틱을 눌러 시점을 중앙에 맞추세요.</div><div class="keyline">'+key('View')+' 지도 &nbsp; '+key('L3')+' 조작법 &nbsp; '+key('Menu')+' 일시 정지</div>':
+  touch?'<div class="keyline">아이콘을 탭하면 형태가 바뀝니다. 화면을 끌어 시점을 돌리고 두 손가락을 오므리거나 벌려 확대·축소하세요. 목표를 탭하면 지도가 열립니다.</div>':
+  '<div class="keyline">드래그로 시점 회전 &nbsp; · &nbsp; 스크롤로 확대·축소 &nbsp; · &nbsp; '+key('V')+' 시점 초기화</div>'+
+  '<div class="keyline">'+key('M')+' 지도 &nbsp; '+key('P')+' 사진 모드 &nbsp; '+key('H')+' HUD 켜기/끄기 &nbsp; '+key('R')+' 시작 지점으로</div>')
 }
 function slider(label,id,val){
   return '<label class="volume-line"><span>'+label+'</span><input type="range" min="0" max="100" value="'+Math.round(val*100)+'" id="'+id+'"><output>'+Math.round(val*100)+'%</output></label>'
 }
 function toggle(label,id,active){
-  return '<button class="toggle" data-page="'+id+'" aria-pressed="'+active+'"><span>'+label+'</span><span>'+(active?'On':'Off')+' <i></i></span></button>'
+  return '<button class="toggle" data-page="'+id+'" aria-pressed="'+active+'"><span>'+label+'</span><span>'+(active?'켜짐':'꺼짐')+' <i></i></span></button>'
 }
 
 export class Menu {
@@ -57,23 +57,23 @@ export class Menu {
     this.lastMode=-1
     const dialog=this.dialog=document.createElement('dialog')
     dialog.id='pause'
-    dialog.setAttribute('aria-label','Vesper menu')
+    dialog.setAttribute('aria-label','베스퍼 메뉴')
     dialog.innerHTML=`
     <div class="pause-wrap">
       <div class="title-col">
-        <div id="pause-header"><i></i><div><h1>Vesper</h1><span>Mechanical Beast Rider</span></div></div>
+        <div id="pause-header"><i></i><div><h1>베스퍼</h1><span>기계수의 기수</span></div></div>
         <div class="pause-list">
-          <button data-page="resume">Resume <span>Esc</span></button>
-          <button data-page="guide">Controls <span>Tab</span></button>
-          <button data-page="map">Valley map <span>M</span></button>
-          <button data-page="options">Settings</button>
-          <button data-page="photo">Photo mode <span>P</span></button>
-          <button data-page="return">Return to start <span>R</span></button>
-          <button data-page="restart" class="reset">New journey</button>
+          <button data-page="resume">계속하기 <span>Esc</span></button>
+          <button data-page="guide">조작법 <span>Tab</span></button>
+          <button data-page="map">계곡 지도 <span>M</span></button>
+          <button data-page="options">설정</button>
+          <button data-page="photo">사진 모드 <span>P</span></button>
+          <button data-page="return">시작 지점으로 <span>R</span></button>
+          <button data-page="restart" class="reset">새 여정</button>
         </div>
       </div>
       <section id="pane"></section>
-      <button class="x" data-page="resume" aria-label="Resume game"></button>
+      <button class="x" data-page="resume" aria-label="게임 계속하기"></button>
       <div class="menu-base"><span id="current"></span><span id="journey-progress"></span></div>
     </div>`
     document.body.append(dialog)
@@ -95,10 +95,10 @@ export class Menu {
     this.photoBar=document.createElement('div')
     this.photoBar.id='photo-bar'
     this.photoBar.hidden=true
-    this.photoBar.innerHTML='<div class="photo-sub"><b>Photo mode</b><span></span></div>'+
-      '<div class="optics">'+[['lens','Lens'],['focus','Focus'],['aperture','Aperture'],['step','Next frame']].map(([id,label])=>
+    this.photoBar.innerHTML='<div class="photo-sub"><b>사진 모드</b><span></span></div>'+
+      '<div class="optics">'+[['lens','렌즈'],['focus','초점'],['aperture','조리개'],['step','다음 프레임']].map(([id,label])=>
         '<button data-page="'+id+'"><small>'+label+'</small><strong></strong></button>').join('')+'</div>'+
-      '<div class="film-tools"><button data-page="pose-center" aria-label="Reset camera">'+icon('shutter')+'<span>Reset</span></button><button data-page="save" aria-label="Save image">'+icon('download')+'<span>Save image</span></button><button data-page="exit" aria-label="Exit photo mode">'+icon('close')+'<span>Exit</span></button></div>'
+      '<div class="film-tools"><button data-page="pose-center" aria-label="시점 초기화">'+icon('shutter')+'<span>초기화</span></button><button data-page="save" aria-label="이미지 저장">'+icon('download')+'<span>이미지 저장</span></button><button data-page="exit" aria-label="사진 모드 닫기">'+icon('close')+'<span>닫기</span></button></div>'
     document.body.append(this.photoBar)
     this.photoBar.onclick=event=>{
       const b=event.target.closest('button')
@@ -125,8 +125,8 @@ export class Menu {
     const pad=this.controls.pad
     const hints=pad?['B','L3','View','','']:['Esc','Tab','M','P','R']
     this.dialog.querySelectorAll('.pause-list button span').forEach((el,i)=>setText(el,hints[i]))
-    setText(this.photoBar.querySelector('.photo-sub span'),pad?'RS orbit   ·   LT / RT zoom   ·   X hide controls':
-      'Drag to orbit   ·   Scroll to zoom   ·   H to hide controls')
+    setText(this.photoBar.querySelector('.photo-sub span'),pad?'오른쪽 스틱: 회전 · LT / RT: 확대·축소 · X: UI 숨기기':
+      '드래그: 회전 · 스크롤: 확대·축소 · H: UI 숨기기')
     if(this.photo)this.lensInfo()
   }
   navigate(pressed,pad){
@@ -205,18 +205,18 @@ export class Menu {
   }
   icons(){
     const sound=document.querySelector('#tools [data-do="sound"]')
-    sound.setAttribute('aria-label',this.audio.muted?'Enable sound':'Mute sound')
+    sound.setAttribute('aria-label',this.audio.muted?'소리 켜기':'소리 끄기')
     sound.querySelector('svg').outerHTML=icon(this.audio.muted?'mute':'volume')
-    sound.querySelector('.tooltip').innerHTML=(this.audio.muted?'Enable sound':'Mute sound')+' '+key('B')
+    sound.querySelector('.tooltip').innerHTML=(this.audio.muted?'소리 켜기':'소리 끄기')+' '+key('B')
     const full=document.querySelector('#tools [data-do="fullscreen"]')
     full.querySelector('svg').outerHTML=icon(document.fullscreenElement?'normal':'fullscreen')
-    full.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen')
-    full.querySelector('.tooltip').innerHTML=(document.fullscreenElement?'Exit fullscreen':'Fullscreen')+' '+key('T')
+    full.setAttribute('aria-label',document.fullscreenElement?'전체 화면 종료':'전체 화면')
+    full.querySelector('.tooltip').innerHTML=(document.fullscreenElement?'전체 화면 종료':'전체 화면')+' '+key('T')
   }
   get paused(){return !!(this.page||this.photo)}
   handle(action){
     if(action==='fullscreen'){
-      if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>this.hud.showToast('Fullscreen unavailable'))
+      if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>this.hud.showToast('전체 화면을 사용할 수 없습니다'))
       else document.exitFullscreen()
       return true
     }
@@ -325,7 +325,7 @@ export class Menu {
     chase.focal=focalLengths[this.lens]
     chase.stop=apertures[this.aperture]
     chase.subject=[null,beast.rider.face,beast.head.skull,beast.wings[1].root,beast.tail.nodes[7].b][this.subject]
-    const values=[chase.focal+' mm',subjects[this.subject],chase.stop?'f/'+chase.stop:'Off','+ 40 ms']
+    const values=[chase.focal+' mm',subjects[this.subject],chase.stop?'f/'+chase.stop:'꺼짐','+ 40 ms']
     const hints=controls.pad?['←','↑','→','Y']:['Q','E','F','Space']
     this.photoBar.querySelectorAll('.optics strong').forEach((el,i)=>{
       el.innerHTML=values[i]+(controls.touched?'':key(hints[i]))
@@ -363,14 +363,14 @@ export class Menu {
     const pane=$('pane')
     for(const b of this.dialog.querySelectorAll('.pause-list button'))b.classList.toggle('selected',b.dataset.page===page)
     setText($('current'),this.hud.zone)
-    setText($('journey-progress'),this.game.count+' of 3 spires awakened')
+    setText($('journey-progress'),this.game.count+' / 3개 첨탑 활성화')
     pane.className=page
     pane.hidden=page==='home'
     pane.innerHTML=''
     if(page==='guide')pane.innerHTML=guideText(this.tab,this.controls.touched,this.controls.pad)
     if(page==='map'){
       if(!this.atlas)this.atlas=new Atlas(this.land)
-      pane.innerHTML='<div class="map-body"><canvas id="atlas" aria-label="Map of Sunfall Vale"></canvas><div><h2>Sunfall Vale</h2><p>Awaken all three spires, then fly through the Sun Vault.</p><div id="site-list"></div><div id="record"></div></div></div>'
+      pane.innerHTML='<div class="map-body"><canvas id="atlas" aria-label="선폴 계곡 지도"></canvas><div><h2>선폴 계곡</h2><p>첨탑 세 곳을 모두 깨우고 태양의 성소를 통과하세요.</p><div id="site-list"></div><div id="record"></div></div></div>'
       const atlas=$('atlas')
       this.atlas.draw(atlas,this.game,this.landmark)
       atlas.onclick=event=>{
@@ -380,31 +380,31 @@ export class Menu {
       for(let i=0;i<3;i++){
         const site=VENTS[i],done=this.game.done(i)
         const label=done?icon('check'):gem
-        const value=done?'Awake':Math.round(this.game.s.p.distanceTo(this.game.nodes[i]))+' m'
-        $('site-list').insertAdjacentHTML('beforeend','<button data-track="'+i+'" class="'+(i===this.landmark?'selected ':'')+(done?'complete':'')+'">'+label+'<span>'+site.name+'</span><span>'+value+'</span></button>')
+        const value=done?'활성화':Math.round(this.game.s.p.distanceTo(this.game.nodes[i]))+' m'
+        $('site-list').insertAdjacentHTML('beforeend','<button data-track="'+i+'" class="'+(i===this.landmark?'selected ':'')+(done?'complete':'')+'">'+label+'<span>'+site.koName+'</span><span>'+value+'</span></button>')
       }
       const id=this.landmark
       const list=$('site-list')
-      if(this.game.count===3)list.insertAdjacentHTML('beforeend','<button data-track="-1" class="'+(id<0?'selected':'')+'">'+gem+'<span>Sun Vault</span><span>'+Math.round(this.game.s.p.distanceTo(this.game.gate))+' m</span></button>')
-      list.insertAdjacentHTML('beforeend','<div class="logs">Recordings &nbsp; '+((this.game.heard&1)+(this.game.heard>>1))+' / 2</div>')
+      if(this.game.count===3)list.insertAdjacentHTML('beforeend','<button data-track="-1" class="'+(id<0?'selected':'')+'">'+gem+'<span>태양의 성소</span><span>'+Math.round(this.game.s.p.distanceTo(this.game.gate))+' m</span></button>')
+      list.insertAdjacentHTML('beforeend','<div class="logs">녹음 기록 &nbsp; '+((this.game.heard&1)+(this.game.heard>>1))+' / 2</div>')
       for(const [j,entry] of RECORDS.entries()){
         const done=!!(this.game.heard&(1<<j))
         const symbol=done?icon('check'):'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>'
-        const label=done?'Heard':Math.round(this.game.s.p.distanceTo(this.game.memories[j]))+' m'
-        list.insertAdjacentHTML('beforeend','<button data-track="'+(j+3)+'" class="'+(id===3+j?'selected ':'')+(done?'complete':'')+'">'+symbol+'<span>'+entry.name+'</span><span>'+label+'</span></button>')
+        const label=done?'청취 완료':Math.round(this.game.s.p.distanceTo(this.game.memories[j]))+' m'
+        list.insertAdjacentHTML('beforeend','<button data-track="'+(j+3)+'" class="'+(id===3+j?'selected ':'')+(done?'complete':'')+'">'+symbol+'<span>'+entry.koName+'</span><span>'+label+'</span></button>')
       }
-      let info=id<0?(this.game.victory?'Journey complete. Explore freely or start a new journey.':'The ring is open. Fly through its center to finish the journey.'):
-        id>=3?(this.game.heard&(1<<(id-3))?RECORDS[id-3].log:'Find the recording '+RECORDS[id-3].location+' and slow down to listen.'):
+      let info=id<0?(this.game.victory?'여정을 마쳤습니다. 자유롭게 탐험하거나 새 여정을 시작하세요.':'고리가 열렸습니다. 중앙을 날아 통과하면 여정이 끝납니다.'):
+        id>=3?(this.game.heard&(1<<(id-3))?RECORDS[id-3].log:RECORDS[id-3].location+'에 있는 기록 근처에서 속도를 줄여 들어 보세요.'):
         this.game.done(id)?STORIES[id][1]:
-        'Tracking '+VENTS[id].name+'. Defeat its wardens and press E near the prism.'
-      setText($('record'),this.controls.touched?info.replace('press E','tap Awaken'):this.controls.pad?info.replace('press E','press RB'):info)
+        VENTS[id].koName+' 추적 중. 수호자들을 물리치고 프리즘 앞에서 E를 누르세요.'
+      setText($('record'),this.controls.touched?info.replace('E를 누르세요','깨우기 버튼을 탭하세요'):this.controls.pad?info.replace('E를 누르세요','RB를 누르세요'):info)
     }
     if(page==='options'){
-      pane.innerHTML='<h2>Settings</h2><div class="pref-label">Visual quality</div><div id="quality">'+settings.map((n,i)=>'<button data-quality="'+i+'" class="'+(this.e.quality===i?'selected':'')+'">'+n+'</button>').join('')+
-      '</div>'+toggle('Reduced camera motion','reduced',this.chase.reduced)+toggle('Sound','sound',!this.audio.muted)+slider('Master volume','master',this.audio.level)+slider('Music','music',this.audio.score)+
-      '<button class="toggle" data-page="sky"><span>Sky</span><span><span id="sky-name">'+skyNames[this.e.sky]+'</span>'+icon('arrow')+'</span></button>'+
-      '<p class="footnote">Follow journey brings nightfall when you cross the Sun Vault. Spires and recordings save on this device.</p>'
-      if(this.game.saveUnavailable)pane.querySelector('.footnote').textContent='Browser storage is unavailable. Your spires stay awake until you close or reload this page.'
+      pane.innerHTML='<h2>설정</h2><div class="pref-label">그래픽 품질</div><div id="quality">'+settings.map((n,i)=>'<button data-quality="'+i+'" class="'+(this.e.quality===i?'selected':'')+'">'+n+'</button>').join('')+
+      '</div>'+toggle('카메라 흔들림 줄이기','reduced',this.chase.reduced)+toggle('소리','sound',!this.audio.muted)+slider('전체 음량','master',this.audio.level)+slider('음악','music',this.audio.score)+
+      '<button class="toggle" data-page="sky"><span>하늘</span><span><span id="sky-name">'+skyNames[this.e.sky]+'</span>'+icon('arrow')+'</span></button>'+
+      '<p class="footnote">‘여정에 따름’에서는 태양의 성소를 통과하면 밤이 됩니다. 첨탑과 녹음 기록은 이 기기에 저장됩니다.</p>'
+      if(this.game.saveUnavailable)pane.querySelector('.footnote').textContent='브라우저에 저장할 수 없습니다. 이 페이지를 닫거나 새로고침하면 첨탑 상태가 초기화됩니다.'
       for(const [node,name] of [['master','level'],['music','score']]){
         $(node).oninput=ev=>{
           const amount=+ev.target.value
@@ -415,7 +415,7 @@ export class Menu {
       }
     }
     if(page==='restart'){
-      pane.innerHTML='<h2>New journey</h2><p>Starting over resets all three spires, revives their wardens and clears both recordings. Your saved progress will be replaced.</p><div class="dialog-actions"><button data-page="home">Cancel</button><button class="confirm" data-page="clear">Start over '+icon('arrow')+'</button></div>'
+      pane.innerHTML='<h2>새 여정</h2><p>다시 시작하면 첨탑 세 곳이 초기화되고 수호자들이 되살아나며 녹음 기록 두 개가 지워집니다. 기존 저장 진행도를 덮어씁니다.</p><div class="dialog-actions"><button data-page="home">취소</button><button class="confirm" data-page="clear">다시 시작 '+icon('arrow')+'</button></div>'
     }
     pane.scrollTop=0
     if(this.controls.pad){

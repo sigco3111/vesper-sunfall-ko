@@ -2,19 +2,19 @@ import {v,PI,TAU,clamp,smooth,damp,min,max,sin,cos,mix,abs,sq,hypot,angle,atan2,
 import {VENTS,GATE} from './land.js'
 import {RUN,CLIMB,FLY,COMBAT} from './motion.js'
 
-const names=['Sunfall Terrace','The Falling Gardens','Crown of the Vale']
+const names=['선폴 테라스','폭포 정원','계곡의 왕관']
 const checkpoint='vesper.sunfall.progress.v1'
 const surgeClearance=1.046,readyToStrike=.241
 export const STORIES=[
-  ['First light','The city caught the morning sun in three great lenses. The roads below were once canals of light.'],
-  ['A city in flight','The ring carried the people above the clouds. The keepers waited here for their return.'],
-  ['The last watch','The final keeper closed the vault from this side. Its signal still calls to the sky.'],
+  ['첫 빛','도시는 거대한 렌즈 세 개로 아침 햇살을 모았다. 아래로 뻗은 길에는 한때 빛이 물처럼 흘렀다.'],
+  ['하늘로 떠난 도시','고리는 사람들을 구름 위로 실어 날랐다. 수호자들은 그들이 돌아올 때까지 이곳에서 기다렸다.'],
+  ['마지막 파수','마지막 수호자는 이쪽에서 성소를 닫았다. 그 신호는 아직도 하늘을 부른다.'],
 ]
 export const RECORDS=[
-  {x:51.314,y:66.69,z:-100.57,name:'The Tender',location:'between the antlers',title:'First water',
-    log:'“Three drops of rain on his antlers and he’d open the sluices. We children used to climb up with a cup.”'},
-  {x:-78.25,y:15.57,z:-249.331,name:'The Tidebearer',location:'on the ferry roof',title:'The last ferry',
-    log:'“We waited for the keeper until the ring began to close. His lantern never left the shore.”'},
+  {x:51.314,y:66.69,z:-100.57,name:'The Tender',koName:'물길지기',location:'물길지기의 뿔 사이',title:'첫 물줄기',
+    log:'“뿔에 빗방울이 세 방울 맺히면 물길지기가 수문을 열었지. 어릴 적 우린 컵 하나 들고 거기까지 기어올랐어.”'},
+  {x:-78.25,y:15.57,z:-249.331,name:'The Tidebearer',koName:'물결나루',location:'나룻배 지붕 위',title:'마지막 나룻배',
+    log:'“고리가 닫히기 시작할 때까지 수호자를 기다렸어. 그의 등불은 끝내 물가를 떠나지 않았지.”'},
 ]
 const F=yaw=>v(sin(yaw),0,-cos(yaw))
 function read(){
@@ -30,7 +30,7 @@ export class Keeper {
     this.id=id
     this.elite=site===2&&k===0
     this.max=this.elite?241:site===0?76:site===1?103:91
-    this.name=this.elite?'High Warden':'Warden'
+    this.name=this.elite?'상급 수호자':'수호자'
     this.size=this.elite?1.317:1.
     const h=VENTS[site]
     const a=k*TAU/(site+1)+PI+.42
@@ -236,6 +236,7 @@ export class Journey {
     this.waypoint=this.target<0?this.gate:this.nodes[this.target]
   }
   get name(){return this.target<0?'The Sun Vault':this.target>=3?RECORDS[this.target-3].name:VENTS[this.target].name}
+  get koName(){return this.target<0?'태양의 성소':this.target>=3?RECORDS[this.target-3].koName:VENTS[this.target].koName}
   listen(index){
     if(this.listening&&this.listening.index===index)return
     this.heard|=1<<index
@@ -248,11 +249,11 @@ export class Journey {
     if(this.here<0||this.done(this.here))return
     const p=this.nodes[this.here]
     if(this.enemyCount(this.here)>0){
-      this.tell('Defeat the wardens to release the prism')
+      this.tell('수호자들을 쓰러뜨려 프리즘의 봉인을 푸세요')
       return
     }
     if(this.focus.distanceTo(p)<6.3&&!this.s.wall)this.awaken(this.here)
-    else this.tell('Move closer to the floating prism')
+    else this.tell('떠 있는 프리즘에 가까이 다가가세요')
   }
   tell(text){
     if(this.coolMessage>0)return
@@ -273,7 +274,7 @@ export class Journey {
     if(type==='evade'&&this.s.form===COMBAT){
       const s=this.s
       if(s.evadeCooldown>0)return true
-      if(s.power<9){this.tell('Energy recharging');return true}
+      if(s.power<9){this.tell('에너지 충전 중');return true}
       const incoming=this.enemies.some(f=>{
         if(f.life<=0||f.site!==this.here)return false
         const range=f.p.distanceTo(this.focus)
@@ -327,7 +328,7 @@ export class Journey {
     const s=this.s
     const magic=type==='pulse'
     if(magic&&(s.pulseLock>0||s.power<23)){
-      this.tell(s.power<23?'Energy recharging':'Pulse recharging')
+      this.tell(s.power<23?'에너지 충전 중':'충격파 충전 중')
       return
     }
     if(this.clock-this.lastHit>1.726||magic)this.combo=0

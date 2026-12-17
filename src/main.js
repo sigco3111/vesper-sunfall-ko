@@ -44,7 +44,7 @@ function stop(message){
 }
 canvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault()
-  stop('Graphics connection lost. Reload to continue from your last save.')
+  stop('그래픽 연결이 끊겼습니다. 새로고침하면 마지막 저장 지점부터 이어집니다.')
 })
 const progress=async (n,what)=>{
   if(stopped)throw new Error('Startup interrupted')
@@ -54,25 +54,26 @@ const progress=async (n,what)=>{
   await new Promise(r=>requestAnimationFrame(r))
 }
 async function start(){
+  const koreanFont=document.fonts.load('500 23px "Vesper Korean"','한글').catch(()=>{})
   const raising=raiseTerrain()
-  await progress(9,'GATHERING LIGHT')
+  await progress(9,'빛을 모으는 중')
   const e=new Engine(canvas)
   e.prepare()
   const surfaces=readScans(e)
   const horizon=highlands(e)
-  await progress(23,'LIFTING THE MOUNTAINS')
+  await progress(23,'산을 일으키는 중')
   const land=new Land(await raising)
-  await progress(37,'FILLING THE BASIN')
+  await progress(37,'분지에 물을 채우는 중')
   makeLand(e,land,await horizon)
   cataracts(e,FALLS)
-  await progress(57,'RAISING THE SUN VAULT')
+  await progress(57,'태양의 성소를 세우는 중')
   const env=monuments(e,land)
   const resonate=resonance(e,env)
   colossus(e,land,env)
   leviathan(e,land,env)
   const project=archives(e,land)
   const contacts=geology(e,land,env)
-  await progress(71,'GROWING THE CANOPY')
+  await progress(71,'숲을 가꾸는 중')
   const trees=forest(e,land,env)
   performance.mark('Vesper FOREST')
   land.skyline=null
@@ -81,8 +82,8 @@ async function start(){
   const flocks=roosts(e,land)
   const beast=new Vesper(e)
   const effects=new Effects(e,land,beast)
-  await surfaces
-  await progress(94,'ENTERING THE VALE')
+  await Promise.all([surfaces,koreanFont])
+  await progress(94,'계곡으로 들어가는 중')
   const events=[]
   audio=new Soundscape()
   function onEvent(type,data){
@@ -202,12 +203,12 @@ async function start(){
   tick(RATE,controls.read())
   render(last)
   if(test)window.qa=debug
-  await progress(100,'ENTERING THE VALE')
+  await progress(100,'계곡으로 들어가는 중')
   if(!stopped)boot.classList.add('done')
 }
 start().catch(error=>{
   console.error(error)
   stop(/WebGL|context/i.test(error.message)?
-    'Vesper needs WebGL 2. Enable hardware acceleration in your browser or open this file in another browser.':
-    'The valley could not load. Try reloading or open Vesper.html in a recent browser.')
+    '베스퍼를 실행하려면 WebGL 2가 필요합니다. 브라우저의 하드웨어 가속을 켜거나 다른 브라우저에서 열어 주세요.':
+    '계곡을 불러오지 못했습니다. 새로고침하거나 최신 브라우저에서 Vesper.html을 열어 주세요.')
 })

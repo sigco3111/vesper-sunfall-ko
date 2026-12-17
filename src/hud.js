@@ -5,13 +5,13 @@ import {STORIES,RECORDS} from './journey.js'
 import {padLabels} from './controls.js'
 import {icon,emblem,crest,gem} from './icons.js'
 
-const labels=['Running','Climbing','Flying','Combat']
+const labels=['질주','등반','비행','전투']
 export const key=text=>'<kbd>'+text+'</kbd>'
 export function actionButton(action,id,hint,shortcut=''){
   return '<button class="tool" aria-label="'+hint+'" data-do="'+action+'">'+icon(id)+'<span class="tooltip">'+hint+(shortcut?' '+key(shortcut):'')+'</span></button>'
 }
 export function formButton(i){
-  return '<button data-do="form'+i+'" data-form="'+i+'" aria-label="'+labels[i]+' form" aria-keyshortcuts="'+(i+1)+'" class="mode">'+
+  return '<button data-do="form'+i+'" data-form="'+i+'" aria-label="'+labels[i]+' 형태" aria-keyshortcuts="'+(i+1)+'" class="mode">'+
     '<span class="frame"><i></i></span>'+emblem(i)+'<span class="num">'+(i+1)+'</span><span class="tooltip">'+labels[i]+'</span></button>'
 }
 export const setText=(el,t)=>{if(el.textContent!==String(t))el.textContent=String(t)}
@@ -23,7 +23,7 @@ export class Hud{
     this.e=e;this.game=game;this.controls=controls
     this.chase=chase;this.dispatch=dispatch
     this.s=game.s
-    this.hide=false;this.zone='Sunfall Vale'
+    this.hide=false;this.zone='선폴 계곡'
     this.zoneAge=0
     this.age=0
     this.note=0
@@ -39,7 +39,7 @@ export class Hud{
       <div id="vitals">
         <div id="badge"></div>
         <div class="bars">
-          <div id="rider-name">Vesper</div>
+          <div id="rider-name">베스퍼</div>
           <div id="armor-track"><i id="armor"></i><b></b></div>
           <div id="charge-track"><i id="charge"></i></div>
         </div>
@@ -50,8 +50,8 @@ export class Hud{
       <div id="tools"></div>
       <div id="locus">
         <div class="region"><i class="north-star"></i><span></span><b></b></div>
-        <div id="area">Sunfall Vale</div>
-        <button id="quest" data-do="map" aria-label="Open the valley map"><span id="goal"></span><span id="task">Awaken the spires</span> <span id="numeral">0 / 3</span></button>
+        <div id="area">선폴 계곡</div>
+        <button id="quest" data-do="map" aria-label="계곡 지도 열기"><span id="goal"></span><span id="task">첨탑 깨우기</span> <span id="numeral">0 / 3</span></button>
       </div>
       <div id="shape">
         <div id="mode-label"><i></i><span id="form-name"></span><i></i></div>
@@ -66,9 +66,9 @@ export class Hud{
       <div id="touch-controls">
        <div id="stick"><i></i></div>
        <div id="touch-actions">
-         <button id="touch-sprint">Sprint</button><button id="touch-jump">Jump</button>
-         <button id="touch-dive">Drift</button><button id="touch-aux" data-do="evade">Evade</button>
-         <button id="touch-hit">Strike</button><button id="touch-pulse" data-do="pulse">Pulse</button>
+         <button id="touch-sprint">전력 질주</button><button id="touch-jump">점프</button>
+         <button id="touch-dive">드리프트</button><button id="touch-aux" data-do="evade">회피</button>
+         <button id="touch-hit">타격</button><button id="touch-pulse" data-do="pulse">충격파</button>
        </div>
       </div>
     </div>
@@ -78,7 +78,7 @@ export class Hud{
     $('badge').innerHTML=crest
     $('goal').innerHTML=gem
     $('pin').innerHTML=gem
-    $('tools').innerHTML=actionButton('guide','key','Controls','Tab')+actionButton('sound','volume','Sound','B')+actionButton('photo','camera','Photo mode','P')+actionButton('fullscreen','fullscreen','Fullscreen','T')+actionButton('pause','menu','Menu','Esc')
+    $('tools').innerHTML=actionButton('guide','key','조작법','Tab')+actionButton('sound','volume','소리','B')+actionButton('photo','camera','사진 모드','P')+actionButton('fullscreen','fullscreen','전체 화면','T')+actionButton('pause','menu','메뉴','Esc')
     $('modes').innerHTML=labels.map((_,i)=>formButton(i)).join('')
     this.buttons=[...root.querySelectorAll('.mode')]
     this.stops=[]
@@ -115,7 +115,7 @@ export class Hud{
     this.note=this.reveal=0
     this.age=0
     this.initial=true
-    this.zone='Sunfall Vale'
+    this.zone='선폴 계곡'
     this.zoneAge=0
     this.context('intro')
   }
@@ -126,12 +126,12 @@ export class Hud{
     this.buttons.forEach((b,i)=>setText(b.querySelector('.num'),this.lastPad?padLabels[i+1]:i+1))
     $('keys').classList.toggle('combat',name==='combat')
     const instructions={
-      intro:[['WASD','Move'],['Shift','Sprint'],['Space','Jump'],['Tab','Controls']],
-      run:[['Shift','Sprint'],['Space','Jump'],['C','Drift']],
-      climb:[['W','Climb'],['A D','Traverse'],['Space','Leap off']],
-      flying:[['Shift','Boost'],['Space','Rise'],['C','Dive'],['Q E','Roll']],
-      combat:[['J','Strike'],['F','Pulse'],['Q','Evade']],
-      wall:[['W','Grip wall'],['Space','Jump']],
+      intro:[['WASD','이동'],['Shift','전력 질주'],['Space','점프'],['Tab','조작법']],
+      run:[['Shift','전력 질주'],['Space','점프'],['C','드리프트']],
+      climb:[['W','등반'],['A D','가로 이동'],['Space','벽에서 뛰기']],
+      flying:[['Shift','가속'],['Space','상승'],['C','하강'],['Q E','회전']],
+      combat:[['J','타격'],['F','충격파'],['Q','회피']],
+      wall:[['W','벽 붙잡기'],['Space','점프']],
     }
     $('keys').innerHTML=(instructions[name]||[]).map(([k,t])=>'<span>'+key(this.lastPad?padLabels[k]:k)+t+'</span>').join('')
   }
@@ -159,23 +159,23 @@ export class Hud{
   }
   event(type,d){
     if(type==='note')this.showToast(d.text)
-    if(type==='perfect')this.showToast('Perfect evade   ·   Pulse ready',1.52)
+    if(type==='perfect')this.showToast('완벽한 회피 · 충격파 준비 완료',1.52)
     if(type==='shift')this.initial=false
     if(type==='attune'){
       const [title,subtitle]=STORIES[d.site]
-      this.revealTitle('Spire awakened   ·   '+d.count+' / 3',title,d.count===3?'The Sun Vault is open. Fly through its center.':subtitle,5.39)
+      this.revealTitle('첨탑 활성화   ·   '+d.count+' / 3',title,d.count===3?'태양의 성소가 열렸습니다. 중앙을 향해 날아가세요.':subtitle,5.39)
       if(d.side)$('notice').classList.add('dawn')
       if(d.side<0)$('notice').classList.add('east')
     }
-    if(type==='clear')this.showToast('The prism is free')
+    if(type==='clear')this.showToast('프리즘의 봉인이 풀렸습니다')
     if(type==='echo'){
       const entry=RECORDS[d.index]
-      this.revealTitle('Archive   ·   '+entry.name,entry.title,entry.log,8.64)
+      this.revealTitle('기록 ·   '+entry.koName,entry.title,entry.log,8.64)
       $('notice').classList.add('echo')
     }
-    if(type==='win')this.revealTitle('Journey complete','The Sun Vault','The three spires sing again. The valley is yours to explore.',7.64)
-    if(type==='down')this.revealTitle('Reconnecting','Signal lost','Returning to your last sanctuary.',2.32)
-    if(type==='recover'){this.reveal=0;this.showToast('Link restored')}
+    if(type==='win')this.revealTitle('여정 완료','태양의 성소','세 첨탑이 다시 노래합니다. 이제 계곡을 자유롭게 탐험하세요.',7.64)
+    if(type==='down')this.revealTitle('재접속 중','신호 끊김','마지막 안식처로 돌아갑니다.',2.32)
+    if(type==='recover'){this.reveal=0;this.showToast('연결 복구 완료')}
   }
   compass(){
     const {s,game,chase}=this
@@ -183,7 +183,7 @@ export class Hud{
     const drift=base-ticks
     if(this.stopsIndex!==base){
       this.stopsIndex=base
-      const names=['N','NE','E','SE','S','SW','W','NW']
+      const names=['북','북동','동','남동','남','남서','서','북서']
       for(let i=0;i<this.stops.length;i++){
         const n=(base+i-17+144)%72
         const el=this.stops[i]
@@ -217,44 +217,44 @@ export class Hud{
     if(moving)this.initial=false
     if(s.health<=0){$('prompt').classList.remove('active');return}
     if(g.nearLog>=0&&!g.listening){
-      text=key('E')+(g.heard&(1<<g.nearLog)?' Replay the recording':' Listen to the recording')
+      text=key('E')+(g.heard&(1<<g.nearLog)?' 기록 다시 듣기':' 기록 듣기')
       act='use'
     }else if(here>=0&&!g.done(here)&&g.enemyCount(here)===0&&g.focus.distanceTo(g.nodes[here])<6.295){
-      text=key('E')+' Awaken the spire'
+      text=key('E')+' 첨탑 깨우기'
       act='use'
     }else if(here>=0&&!g.done(here)&&!g.enemyCount(here)&&s.grounded&&!s.wall&&Math.abs(s.p.y-g.nodes[here].y)<4.7){
-      text='Approach the floating prism'
-    }else if(s.warning>.360)text='Turn back toward Sunfall Vale'
+      text='떠 있는 프리즘에 다가가세요'
+    }else if(s.warning>.360)text='선폴 계곡으로 돌아가세요'
     else if(g.combat&&g.enemies.some(f=>f.state==='charge')){
-      text=key('Space')+' Jump the shockwave   <i>or</i>  '+key('Q')+' Evade'
+      text=key('Space')+' 충격파 뛰어넘기   <i>또는</i>  '+key('Q')+' 회피'
       act='jump'
     }
     else if(g.combat&&s.form===COMBAT&&!s.evade&&s.power>=9&&g.enemies.some(f=>f.site===here&&f.state==='wind'&&f.open>.65)){
-      text=key('Q')+' Evade the rush'
+      text=key('Q')+' 돌진 피하기'
       act='evade'
     }
     else if(g.combat&&s.form!==COMBAT&&!s.wall&&!s.crest){
-      text=key('4')+' Enter combat form';act='form3'
+      text=key('4')+' 전투 형태로 전환';act='form3'
     }else if(g.progress===7&&!g.victory&&g.gate.distanceTo(s.p)<114){
-      text=(s.form===FLY?'':key('3'))+'Fly through the Sun Vault'
+      text=(s.form===FLY?'':key('3'))+'태양의 성소 통과'
       act=s.form===FLY?'':'form2'
     }else if((s.nearWall||s.p.z<-81&&s.p.z>-98&&abs(s.p.x-6.4)<10.74)&&s.form!==CLIMB&&s.form!==FLY&&s.grounded&&!s.wall){
-      text=key('2')+' Engage climbing claws';act='form1'
+      text=key('2')+' 발톱을 펼쳐 등반 시작';act='form1'
     }else if(s.form===RUN&&s.p.z< -21&&s.p.z> -44&&abs(s.p.x)<11.5&&s.grounded&&abs(s.yaw)<.927){
       if(s.speed<10.46||s.p.z> -34.46){
         const canRun=s.p.z> -33.
-        text=(canRun?key('Shift')+' Sprint to the edge   <i>or</i>  ':'')+key('3')+' Take flight'
+        text=(canRun?key('Shift')+' 절벽 끝까지 달리기   <i>또는</i>  ':'')+key('3')+' 날아오르기'
         act='form2'
       }else{
-        text=key('Space')+' Leap the ravine   <i>or</i>  '+key('3')+' Take flight'
+        text=key('Space')+' 협곡 뛰어넘기   <i>또는</i>  '+key('3')+' 날아오르기'
         act='jump'
       }
     }else if(!s.grounded&&s.form!==FLY&&s.airTime>.968&&s.p.y-s.footing>6.1){
-      text=key('3')+' Unfold wings';act='form2'
+      text=key('3')+' 날개 펼치기';act='form2'
     }else if(s.form===FLY&&s.p.y-s.footing<3.79&&s.speed<7.36&&s.transition>=1){
-      text=key('1')+' Land in running form';act='form0'
+      text=key('1')+' 질주 형태로 착지';act='form0'
     }
-    if(this.controls.touched&&act==='jump')text=g.combat?'Jump the shockwave':'Leap the ravine'
+    if(this.controls.touched&&act==='jump')text=g.combat?'충격파 뛰어넘기':'협곡 뛰어넘기'
     if(s.form===FLY)this.context('flying')
     else if(s.form===COMBAT)this.context('combat')
     else if(s.form===CLIMB)this.context(s.wall?'climb':s.nearWall?'wall':'run')
@@ -312,11 +312,11 @@ export class Hud{
         b.classList.toggle('on',i===s.form)
         b.setAttribute('aria-pressed',String(i===s.form))
       })
-      setText($('form-name'),labels[s.form]+' form')
-      setText($('touch-sprint'),s.form===FLY?'Boost':'Sprint')
-      setText($('touch-jump'),s.form===FLY?'Rise':'Jump')
-      setText($('touch-dive'),s.form===FLY?'Dive':'Drift')
-      setText($('touch-aux'),s.form===FLY?'Roll':'Evade')
+      setText($('form-name'),labels[s.form]+' 형태')
+      setText($('touch-sprint'),s.form===FLY?'가속':'전력 질주')
+      setText($('touch-jump'),s.form===FLY?'상승':'점프')
+      setText($('touch-dive'),s.form===FLY?'하강':'드리프트')
+      setText($('touch-aux'),s.form===FLY?'회전':'회피')
       $('touch-hit').hidden=$('touch-pulse').hidden=s.form!==COMBAT
       $('touch-aux').hidden=s.form===CLIMB
       $('touch-dive').hidden=s.form===CLIMB||s.form===COMBAT
@@ -325,7 +325,7 @@ export class Hud{
       const f=s.pulseLock/3.816
       const pulseNode=$('keys').children[1]
       if(pulseNode&&pulseNode.firstElementChild){
-        const status=f>0?s.pulseLock.toFixed(1)+' s':'Pulse'
+        const status=f>0?s.pulseLock.toFixed(1)+'초':'충격파'
         setText($('touch-pulse'),status)
         if(pulseNode.lastChild.nodeValue!==status)pulseNode.lastChild.nodeValue=status
         pulseNode.classList.toggle('cooling',f>0)
@@ -335,23 +335,23 @@ export class Hud{
     $('armor').style.transform='scaleX('+s.health/100+')'
     $('charge').style.transform='scaleX('+s.power/100+')'
     const count=game.count
-    const target=game.combat?'Defeat the wardens':game.target>=3?'Visit '+game.name:game.victory?'Explore the vale':count===3?'Fly through the Sun Vault':'Awaken the spires'
+    const target=game.combat?'수호자 처치':game.target>=3?game.koName+' 방문':game.victory?'계곡 탐험':count===3?'태양의 성소 통과':'첨탑 깨우기'
     setText($('task'),target)
     setText($('numeral'),count<3&&!game.combat&&game.target<3?count+' / 3':'')
     const x=s.p.x,z=s.p.z
-    let area='Sunfall Vale'
-    if(game.here>=0)area=VENTS[game.here].name
-    else if(s.p.y<39&&hypot(x+78,z+249)<45)area='The Tidebearer'
-    else if(s.p.y<91&&hypot(x-64,z+101)<29)area='The Tender'
-    else if(hypot(x-GATE.x,z-GATE.z)<88)area='The Sun Vault'
-    else if(x<-77&&x>-151&&z>-97&&z<24&&s.p.y<74)area='Saffron Market'
-    else if(hypot(x-154,z+202)<43&&s.p.y>43)area='The Orangery'
-    else if(x>125&&x<224&&z< -16&&z> -149&&s.p.y<76)area='North Quay'
-    else if(z<-236)area='Skyreach'
-    else if(x<-80)area='Saffron Falls'
-    else if(x>96)area='The High Gardens'
-    else if(z<-71)area='The Causeway'
-    else if(z>58)area='Ashwood'
+    let area='선폴 계곡'
+    if(game.here>=0)area=VENTS[game.here].koName
+    else if(s.p.y<39&&hypot(x+78,z+249)<45)area='물결나루'
+    else if(s.p.y<91&&hypot(x-64,z+101)<29)area='물길지기'
+    else if(hypot(x-GATE.x,z-GATE.z)<88)area='태양의 성소'
+    else if(x<-77&&x>-151&&z>-97&&z<24&&s.p.y<74)area='사프란 시장'
+    else if(hypot(x-154,z+202)<43&&s.p.y>43)area='오렌지 온실'
+    else if(x>125&&x<224&&z< -16&&z> -149&&s.p.y<76)area='북쪽 부두'
+    else if(z<-236)area='하늘마루'
+    else if(x<-80)area='사프란 폭포'
+    else if(x>96)area='고지대 정원'
+    else if(z<-71)area='돌제방길'
+    else if(z>58)area='물푸레 숲'
     if(area!==this.zone){
       this.zone=area;this.zoneAge=0
       setText($('area'),area)

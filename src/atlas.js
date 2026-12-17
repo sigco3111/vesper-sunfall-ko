@@ -81,9 +81,9 @@ export class Atlas{
     canvas.width=canvas.height=W
     const ctx=canvas.getContext('2d')
     ctx.drawImage(this.base,0,0)
-    ctx.font='600 24px Barlow, sans-serif'
+    ctx.font='600 24px Barlow, "Vesper Korean", sans-serif'
     ctx.textAlign='center'
-    ctx.fillStyle='#e3d6af';ctx.fillText('N',W/2,27)
+    ctx.fillStyle='#e3d6af';ctx.fillText('북',W/2,27)
     const {s}=game
     const X=u(s.p.x),Y=w(s.p.z)
     if(!game.victory||selection>=3){
@@ -92,9 +92,9 @@ export class Atlas{
       ctx.lineWidth=2.75;ctx.setLineDash([8,9]);ctx.stroke();ctx.setLineDash([])
     }
     ctx.shadowColor='#0b191e';ctx.shadowBlur=7
-    const labels=[[172,390,'Saffron Falls'],[789,690,'High Gardens'],[518,866,'Ashwood'],[686,231,'Skyreach'],
-      [238,671,'Saffron Market'],[814,458,'The Orangery'],[815,565,'North Quay']]
-    ctx.font='500 23px Cinzel'
+    const labels=[[172,390,'사프란 폭포'],[789,690,'고지대 정원'],[518,866,'물푸레 숲'],[686,231,'하늘마루'],
+      [238,671,'사프란 시장'],[814,458,'오렌지 온실'],[815,565,'북쪽 부두']]
+    ctx.font='500 23px Cinzel, "Vesper Korean"'
     ctx.fillStyle='#d8d3bdbf'
     for(const [x,y,label] of labels)ctx.fillText(label,x,y)
     for(let i=-1;i<sites.length;i++){
@@ -113,10 +113,10 @@ export class Atlas{
         ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fillStyle=color;ctx.fill()
       }else crystal(ctx,x,y,19,color)
       ctx.shadowBlur=5;ctx.shadowColor='#051416'
-      ctx.fillStyle=color;ctx.font='600 24px Barlow'
+      ctx.fillStyle=color;ctx.font='600 24px Barlow, "Vesper Korean"'
       const left=i===1||i===4
       ctx.textAlign=left?'right':i<0?'center':'left'
-      ctx.fillText(i<0?'Sun Vault':site.name,x+(left?-31:i<0?0:32),y+(i<0?-33:i===0?-24:9))
+      ctx.fillText(i<0?'태양의 성소':site.koName,x+(left?-31:i<0?0:32),y+(i<0?-33:i===0?-24:9))
     }
     ctx.save()
     ctx.translate(X,Y);ctx.rotate(s.yaw)

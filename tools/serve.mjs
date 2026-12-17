@@ -4,7 +4,7 @@ const files = new Map([
   ['/','index.html'], ['/index.html','index.html'], ['/vesper.js','vesper.js'],
   ['/src/style.css','src/style.css'], ['/Vesper.html','Vesper.html'],
 ])
-for(const font of ['cinzel','barlow','barlow-medium'])files.set('/vendor/'+font+'.woff2','vendor/'+font+'.woff2')
+for(const font of ['cinzel','barlow','barlow-medium','vesper-korean'])files.set('/vendor/'+font+'.woff2','vendor/'+font+'.woff2')
 const site=process.argv.includes('--site')
 if(site){
   files.delete('/Vesper.html')

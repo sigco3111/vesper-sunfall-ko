@@ -1,3 +1,4 @@
+@font-face{font-family:"Vesper Korean";src:url("../vendor/vesper-korean.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Cinzel;src:url('../vendor/cinzel.woff2') format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:Barlow;src:url('../vendor/barlow.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:Barlow;src:url('../vendor/barlow-medium.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -419,3 +420,11 @@ body:has(#pause[open]) #game-ui{opacity:0}
  .touch #touch-actions{gap:4px}
  .touch #prompt{bottom:calc(var(--vpad) + 58px)}
 }
+
+/* Keep the original display faces for Latin lettering and use a bundled Hangul subset. */
+:root{--ui:"Barlow","Vesper Korean","Malgun Gothic",sans-serif;--display:"Cinzel","Vesper Korean","Malgun Gothic",serif}
+:lang(ko) #brand{letter-spacing:.16em;padding-left:.16em}
+:lang(ko) #loading,:lang(ko) #rider-name,:lang(ko) #mode-label,:lang(ko) #pause-header span,:lang(ko) #notice-small,:lang(ko) #pause h1{letter-spacing:.06em}
+:lang(ko) #notice,:lang(ko) #prompt,:lang(ko) #quest,:lang(ko) #pane{word-break:keep-all;overflow-wrap:anywhere}
+:lang(ko) #touch-actions button{letter-spacing:0;word-break:keep-all}
+:lang(ko) #mode-label{white-space:nowrap}
