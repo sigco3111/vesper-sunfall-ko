@@ -1,0 +1,10 @@
+const fs=require('node:fs')
+const [file,...ranges]=process.argv.slice(2)
+const raw=fs.readFileSync(file)
+const body=Buffer.concat(ranges.map(str=>{
+ const [start,length]=str.split(',').map(Number)
+ return raw.subarray(Math.floor(start*32000),Math.floor((start+length)*32000))
+}))
+const header=Buffer.from('524946460000000057415645666d74201000000001000100803e0000007d0000020010006461746100000000','hex')
+header.writeUInt32LE(body.length+36,4);header.writeUInt32LE(body.length,40)
+process.stdout.write(Buffer.concat([header,body]).toString('base64'))

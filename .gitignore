@@ -1,0 +1,20 @@
+node_modules/
+artifacts/
+*.tgz
+*.log
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Generated game builds and the separate Sites checkout
+/vesper.js
+/Vesper.html
+/sites/
+
+# Local film renders, previews and project backups
+/Vesper*.mp4
+/Vesper*.zip
+/Vesper*-Cover.png
